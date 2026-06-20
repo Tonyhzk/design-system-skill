@@ -1,10 +1,12 @@
 # Design System Skill
 
-基于开源项目 [Open Design](https://github.com/anthropics/open-design) 改造而来的本地优先设计系统技能，封装为可独立分发的 Claude Code Skill。
+基于开源项目 [Open Design](https://github.com/nexu-io/open-design) 改造而来的本地优先设计系统技能，封装为可独立分发的 Claude Code Skill。
 
 ## 项目简介
 
 本仓库把 Open Design 的设计能力整理为一个独立 Skill，按使用目的重新组织资源结构，不再依赖原仓库整包。技能内置系统提示词分层、完整 DESIGN.md 设计系统库、功能型技能、可渲染设计模板和 craft 规则，支持从设计语言选择到最终文件产出的全流程。
+
+Open Design 是开源的 Claude Design 替代方案，官网 https://open-design.ai/。本仓库从其源码中提取设计能力，重组为单一 Skill 便于在 Claude Code 中即装即用。
 
 核心定位：
 
@@ -107,7 +109,7 @@ cp -a src/design-system ~/.claude/skills/design-system
 
 ## 致谢
 
-本项目基于 Anthropic 开源的 [Open Design](https://github.com/anthropics/open-design) 项目改造整理。感谢原项目提供的设计系统提示词分层、DESIGN.md 规范和设计模板资源。
+本项目基于开源项目 [Open Design](https://github.com/nexu-io/open-design) 改造整理。感谢原项目提供的设计系统提示词分层、DESIGN.md 规范和设计模板资源。
 
 ## 许可证
 

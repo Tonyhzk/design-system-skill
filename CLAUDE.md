@@ -5,7 +5,8 @@
 # 上游同步信息
 
 - 上游项目名称：Open Design
-- 上游仓库地址：https://github.com/anthropics/open-design
+- 上游仓库地址：https://github.com/nexu-io/open-design
+- 上游官网：https://open-design.ai/
 - 同步方式：手动同步，按使用目的重组资源，保留本项目自定义改造
 - 上游已检查完的版本号：初始引入
 - 上游已检查完的 commit：初始引入
