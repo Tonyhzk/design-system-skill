@@ -1,6 +1,15 @@
 # 当前项目简介
 
-本地优先的设计系统技能仓库，封装 HTML 设计稿、网页原型、幻灯片、品牌设计系统、设计模板和媒体提示词的完整工作流。技能源码位于 `src/design-system/`，内置系统提示词分层、DESIGN.md 设计系统库、功能型技能、可渲染模板和 craft 规则。
+基于开源项目 Open Design 改造而来的本地优先设计系统技能，按使用目的重组为独立 Claude Code Skill。技能源码位于 `src/design-system/`，内置系统提示词分层、150+ 品牌 DESIGN.md 设计系统库、30+ 功能型技能、可渲染模板和 craft 规则，支持从设计语言选择到最终文件产出的全流程。
+
+# 上游同步信息
+
+- 上游项目名称：Open Design
+- 上游仓库地址：https://github.com/anthropics/open-design
+- 同步方式：手动同步，按使用目的重组资源，保留本项目自定义改造
+- 上游已检查完的版本号：初始引入
+- 上游已检查完的 commit：初始引入
+- 改造说明：未整包搬运原仓库，按 system-prompts、design-language、skill-system、template-system、prompt-templates、agent-runtime 六大模块重组，所有必要资源内置在 `src/design-system/references/` 中
 
 # Git 服务器
 
@@ -23,6 +32,7 @@
 - `src/design-system/SKILL.md` 是技能入口，`src/design-system/references/` 是详细资源
 - 修改技能内容时先读 `src/design-system/references/resource-index.md`，再按需读取对应模块
 - 对外发布时把 `src/design-system/` 整体打包或软链到目标 skills 目录
+- 同步上游 Open Design 时按上游新增 commit 逐条手动校验，禁止整包覆盖原仓库改动
 
 # 必读文档
 
