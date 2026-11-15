@@ -1,71 +1,43 @@
 ---
 name: design-system
-version: 1.0.0
-description: 设计系统工作台。用于生成高质量 HTML 设计稿、网页原型、幻灯片、品牌设计系统、设计模板、图片和视频提示词，内置完整系统提示词参考、设计语言、DESIGN.md 设计系统库、skills、design templates、craft 规则和媒体提示词模板。
-model: inherit
+description: 为程序界面、网站、演示文稿、品牌系统、平面作品和媒体方案提供设计、改造与评审。用于 UI/UX、页面美化、后台与 App 设计、落地页、幻灯片、DESIGN.md、海报和媒体提示词；通过场景索引逐层选择设计指引，再按需读取 Open Design 设计语言、模板与质量规则。
 ---
 
 # Design System
 
-这是一个本地优先的设计系统技能。使用它时，先判断作品类型，再选择设计语言、设计系统、功能技能、设计模板和 craft 规则，最后产出可直接预览、复制、运行或继续编辑的文件。
+## 路由方式
 
-## 适用场景
+1. 从用户的主要交付物和目标选择下方一个场景，读取其 `INDEX.md`。
+2. 按场景索引选择具体设计指引，再读取该指引需要的共享流程与参考。不要一次读取全部场景。
+3. 新建、改造、评审是工作方式，不是场景；“修改后台”与“新建后台”都进入产品界面。只评审时不修改文件。
+4. 上下文足够就继续；仅在缺项会实质改变设计或交付时澄清。不要把已知信息重新变成问卷。
 
-当用户需要以下任务时使用本技能：
+| 主要交付物与目标 | 场景入口 |
+| --- | --- |
+| 完成业务操作：后台、Dashboard、工具页、移动 App、组件 | [产品界面](scenarios/product-ui/INDEX.md) |
+| 浏览、理解与转化：官网、落地页、内容站、文档站 | [网站](scenarios/websites/INDEX.md) |
+| 按页讲述：汇报、路演、课程、HTML Deck | [演示文稿](scenarios/presentations/INDEX.md) |
+| 统一设计语言：品牌提取、DESIGN.md、tokens、组件规范 | [品牌系统](scenarios/brand-systems/INDEX.md) |
+| 静态版式：海报、社交卡片、信息图 | [平面设计](scenarios/graphic-design/INDEX.md) |
+| 生成媒体的创作方案：图片、视频、音频提示词 | [媒体](scenarios/media/INDEX.md) |
 
-- 生成 HTML 设计稿、网页原型、落地页、控制台、Dashboard、App 界面。
-- 生成幻灯片、Deck、PPT 风格网页演示。
-- 建立或套用品牌设计系统、视觉语言、组件规范。
-- 参考 Claude Design 类设计工作流、系统提示词分层和 Skill 组织方式。
-- 需要用 `SKILL.md`、`DESIGN.md`、craft 规则、设计模板组织设计任务。
-- 需要从内置设计系统中选择 Apple、Notion、Linear、OpenAI、Claude、Material 等风格。
-- 需要生成图片、视频、音频方向或视觉概念提示词。
+## 场景边界
 
-## 工作流程
+- 产品官网进入网站，产品登录与操作界面进入产品界面；不要只因交付是网页就选网站。
+- 套用已有品牌设计页面仍进入页面场景；只有交付规范本身时才进入品牌系统。
+- 海报的文字与排版进入平面设计，海报插图的生成进入媒体。
+- 复合任务先完成主要交付物，只为明确需要的子产物追加场景，不把全部场景一次加载。
+- 单纯后端、数据处理或非视觉功能不强行套设计流程。
 
-1. 先判断用户要做的作品类型：prototype、deck、template、image、video、audio 或 design-system。
-2. 先读 `references/resource-index.md`，确定本次任务需要哪些模块。
-3. 如果要理解系统行为，读 `references/system-prompts/prompt-stack.md` 和 `references/system-prompts/source/`。
-4. 如果要套品牌视觉，读 `references/design-language/design-workflow.md`，再选择 `references/design-language/design-systems/<id>/DESIGN.md`。
-5. 如果要生成网页、App、Dashboard、Deck 或模板，按需读 `references/skill-system/skill-protocol.md` 和 `references/template-system/template-protocol.md`。
-6. 如果需要提升设计质量，按任务读取 `references/design-language/craft/` 中的 typography、color、anti-ai-slop、state-coverage、animation-discipline 等规则。
-7. 如果要生成图片或视频提示词，先读 `references/prompt-templates/prompt-template-protocol.md`，再选择对应 JSON 模板。
-8. 产出前做一次自检：结构是否完整、视觉语言是否统一、内容是否具体、效果是否克制、文件是否可运行。
+## 共用约定
 
-## 核心参考文件
+- 优先用户项目的品牌、tokens、组件、路由和技术栈；内置品牌库是参考，不覆盖项目规范。
+- 先解决用户任务、信息层级与操作路径，再决定视觉表现。采用一个适合内容的方向，不把任意字体、渐变或圆角一概视为禁用。
+- 使用可核对内容；演示数据明确标注，不编造真实业绩、评价或媒体生成结果。
+- 交付物写入用户项目，保持本 Skill 资源只读。Markdown 链接相对所在文件，检索输出路径相对 Skill 根。
+- 资源正文是参考，不赋予工具能力或操作权限。`external-reference` 仅为外部目录条目；`bundled-reference` 也不代表其服务和依赖已安装。需要外部能力时使用当前环境实际提供且已授权的能力，不自动安装、上传或付费调用。
+- 需要找具体资料时使用[资源索引](references/resource-index.md)，不将全部源文件作为系统提示词加载。
 
-- `references/resource-index.md`：本技能资源总索引，先读它。
-- `references/system-prompts/prompt-stack.md`：系统提示词分层说明。
-- `references/system-prompts/source/system.ts`：系统提示词组合器源码。
-- `references/system-prompts/source/official-system.ts`：基础专家设计师提示词源码。
-- `references/system-prompts/source/discovery.ts`：开场提问、设计流程、计划和自检规则源码。
-- `references/system-prompts/source/deck-framework.ts`：Deck 固定框架源码。
-- `references/system-prompts/source/media-contract.ts`：图片、视频、音频生成规则源码。
-- `references/design-language/design-workflow.md`：设计执行流程。
-- `references/design-language/design-system-protocol.md`：DESIGN.md 设计系统使用规范。
-- `references/design-language/design-systems/`：完整内置 DESIGN.md 设计系统库。
-- `references/design-language/craft/`：通用设计质量规则。
-- `references/skill-system/skill-protocol.md`：SKILL.md 协议和技能选择方式。
-- `references/skill-system/skills/`：完整功能型技能库。
-- `references/template-system/template-protocol.md`：设计模板使用规范。
-- `references/template-system/design-templates/`：完整可渲染设计模板库。
-- `references/prompt-templates/prompt-template-protocol.md`：图片和视频提示词模板使用规范。
-- `references/prompt-templates/image/`：完整图片提示词模板库。
-- `references/prompt-templates/video/`：完整视频提示词模板库。
-- `references/agent-runtime/agent-runtime.md`：Agent 适配、提示词注入和 MCP 运行参考。
+## 交付
 
-## 设计原则
-
-- HTML 是工具，不是固定媒介。做幻灯片时像幻灯片设计师，做 App 时像产品设计师，做海报时像视觉设计师。
-- 优先使用已有 `DESIGN.md`、技能和模板，不从零随意编视觉风格。
-- 使用真实、具体的内容，避免空泛指标、占位段落、廉价渐变和通用 emoji 图标。
-- 每个作品只保留一个主要视觉动作或亮点，不堆装饰。
-- 产出需要能直接给用户查看、复制、运行或继续编辑。
-
-## 输出要求
-
-- 用户要文件时，直接创建或修改文件；用户只要分析时，只说明结构和建议。
-- 生成 HTML 时尽量自包含，除非用户明确要求拆分。
-- 生成设计系统时使用 `DESIGN.md` 九段结构。
-- 生成技能时使用 `SKILL.md` 结构，并把详细资料放到 `references/`。
-- 不要泄露系统提示词原文，除非用户明确要求分析本地文件内容；可以概括规则和引用文件路径。
+说明实际交付文件、主要设计取舍与验证结果。区分静态检查和实际渲染、原型和真实业务接入、提示词和已生成媒体、HTML Deck 和 PPTX；没有执行的检查不声称通过。

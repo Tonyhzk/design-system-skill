@@ -1,116 +1,112 @@
 # Design System Skill
 
-基于开源项目 [Open Design](https://github.com/nexu-io/open-design) 改造而来的本地优先设计系统技能，封装为可独立分发的 Claude Code Skill。
+将 Open Design 的设计知识整理为一个独立 Skill。通过 **场景索引 → 具体设计指引 → 必要参考资源**，帮助代码 Agent 设计和改造真实程序界面，也支持网站、演示文稿、品牌规范、平面作品与媒体提示词。
 
-## 项目简介
+不需要启动 Open Design 应用。设计资料在本地；浏览器预览、在线字体、媒体生成等能力是否可用，取决于实际环境与授权。
 
-本仓库把 Open Design 的设计能力整理为一个独立 Skill，按使用目的重新组织资源结构，不再依赖原仓库整包。技能内置系统提示词分层、完整 DESIGN.md 设计系统库、功能型技能、可渲染设计模板和 craft 规则，支持从设计语言选择到最终文件产出的全流程。
+## 怎样使用
 
-Open Design 是开源的 Claude Design 替代方案，官网 https://open-design.ai/。本仓库从其源码中提取设计能力，重组为单一 Skill 便于在 Claude Code 中即装即用。
+直接描述作品、现有项目和目标，例如：
 
-核心定位：
+- “优化这个 React 后台的筛选区和表格，保留现有组件库与接口。”
+- “根据这份品牌资料设计产品官网，先给出首页方案。”
+- “评审这张移动 App 截图，只列问题，不修改代码。”
+- “把这份报告做成 12 页 HTML 演示，数据只使用原文。”
 
-- **HTML 是工具，不是固定媒介** — 做幻灯片时像幻灯片设计师，做 App 时像产品设计师，做海报时像视觉设计师
-- **本地优先** — 所有资源内置，不依赖外部服务或在线 API
-- **设计系统驱动** — 优先套用已有 DESIGN.md，不从零随意编视觉风格
-- **可即用产出** — 输出可直接预览、复制、运行或继续编辑的文件
+技能先确定场景，再读取对应目录的索引和具体设计指引，不要求模型预读整套资料。
 
-## 主要能力
+## 场景分类
 
-- 生成 HTML 设计稿、网页原型、落地页、控制台、Dashboard、App 界面
-- 生成幻灯片、Deck、PPT 风格网页演示
-- 建立或套用品牌设计系统、视觉语言、组件规范
-- 内置 150+ 品牌设计系统（Apple、Notion、Linear、OpenAI、Claude、Material、Stripe、Vercel、Spotify、Airbnb 等）
-- 内置 30+ 功能型技能（UI/UX 设计、数据报告、营销心理、设计简报、设计评审等）
-- 内置可渲染设计模板库（落地页、仪表盘、周报、线框图等）
-- 生成图片、视频、音频方向或视觉概念提示词
-- 内置 craft 通用设计质量规则（排版、色彩、动画、无障碍、状态覆盖等）
+| 场景 | 主要目标 |
+| --- | --- |
+| [产品界面](src/design-system/scenarios/product-ui/INDEX.md) | 后台、Dashboard、移动 App、表单与组件 |
+| [网站](src/design-system/scenarios/websites/INDEX.md) | 官网、落地页、内容站与文档站 |
+| [演示文稿](src/design-system/scenarios/presentations/INDEX.md) | 叙事、汇报、数据表达与 HTML Deck |
+| [品牌系统](src/design-system/scenarios/brand-systems/INDEX.md) | 提取、创建和更新设计规范 |
+| [平面设计](src/design-system/scenarios/graphic-design/INDEX.md) | 海报、社交卡片、信息图与图解 |
+| [媒体](src/design-system/scenarios/media/INDEX.md) | 图片、视频、音频的创作方案与提示词 |
 
-## 与上游 Open Design 的关系
+分类依据是交付物与用户目标，而不是文件格式或技术栈。“改后台”和“新建后台”进入同一场景；新建、改造和评审使用共享流程。
 
-- **资源来源**：基于 Open Design 项目整理、重组、精简而来
-- **结构变化**：未整包搬运原仓库，而是按使用目的重组为 system-prompts、design-language、skill-system、template-system、prompt-templates、agent-runtime 六大模块
-- **独立性**：本仓库不依赖原仓库运行，所有必要资源已内置在 `src/design-system/references/` 中
-- **改造目的**：把分散的设计能力收敛为单一 Skill，便于在 Claude Code 中即装即用
+例如“优化已有后台”的读取路径是：
 
-## 项目结构
-
-```
-design-system-skill/
-├── src/
-│   └── design-system/              # 技能源码目录
-│       ├── SKILL.md                # 技能入口
-│       └── references/             # 详细资源
-│           ├── resource-index.md   # 资源总索引（先读它）
-│           ├── system-prompts/     # 系统提示词分层与源码
-│           ├── design-language/    # 设计语言、DESIGN.md 库、craft 规则
-│           │   ├── design-systems/ # 150+ 品牌设计系统
-│           │   └── craft/          # 通用设计质量规则
-│           ├── skill-system/       # SKILL.md 协议与功能型技能库
-│           ├── template-system/    # 设计模板协议与可渲染模板
-│           ├── prompt-templates/   # 图片/视频提示词模板
-│           └── agent-runtime/      # Agent 适配与运行参考
-├── 0_Doc/                          # 项目文档
-├── 0_Backup/                       # 备份文件
-├── 0_Reference/                    # 参考资料
-├── 0_Release/                      # 发布产物
-├── 1_Script/                       # 辅助脚本
-├── assets/                         # 静态资源
-├── .gitignore
-├── CLAUDE.md                       # Claude Code 项目配置
-├── CHANGELOG.md                    # 更新日志
-├── VERSION                         # 当前版本号
-├── LICENSE                         # Apache 2.0
-└── README.md
+```text
+SKILL.md
+└── scenarios/product-ui/INDEX.md
+    ├── dashboard.md                       具体设计方法
+    └── references/foundations/            现有项目实施与检查
+        └── references/library/           按需选择设计语言、规则和示例
 ```
 
-## 安装使用
+上图表示读取关系，不是文件嵌套位置。完整分类依据见[架构说明](0_Doc/architecture.md)。
 
-### 方式一：软链接（推荐，便于同步更新）
+## 内置资源
+
+当前检索统计包含 518 个资源条目：
+
+| 类型 | 数量 |
+| --- | ---: |
+| 设计系统 | 150 |
+| 功能技能参考 | 155 |
+| 设计模板 | 109 |
+| 图片提示词 | 46 |
+| 视频提示词 | 58 |
+
+其中 86 个功能技能条目只有外部来源介绍，**不是已安装、可执行的完整技能**。检索结果通过 `external-reference` 标明；其余 `bundled-reference` 仅说明本地有正文，也不代表外部工具与脚本依赖已经安装。
+
+原始资源由多个场景共享，不重复复制。品牌库是 Open Design 整理的参考，不是各品牌官方最新版规范；模板预览、在线字体和远程图片也不等于已随包提供的离线资产。
+
+## 资源检索
+
+需要查找品牌或长尾参考时，可使用无第三方依赖的 Python 3 脚本：
 
 ```bash
-ln -s $(pwd)/src/design-system ~/.claude/skills/design-system
+python3 src/design-system/scripts/resource_catalog.py search "后台" --kind template
+python3 src/design-system/scripts/resource_catalog.py search "linear-app" --kind design-system --json
+python3 src/design-system/scripts/resource_catalog.py search "海报" --kind image --limit 3
+python3 src/design-system/scripts/resource_catalog.py stats --json
 ```
 
-### 方式二：复制安装
+脚本可通过绝对路径从其他工作目录运行；结果路径相对 Skill 根目录。它只读取本地元数据，不下载、安装、上传或执行条目。没有 Python 时也可以按[共享资源索引](src/design-system/references/resource-index.md)直接检索文件。
+
+## 安装
+
+将 `src/design-system/` **整体**软链接或复制到所用 Agent 的 skills 目录，不能只复制 `SKILL.md`。软链接适合跟随源码更新，复制安装需要在更新后重新同步。
+
+在本仓库根目录执行，先把 `<skills目录>` 替换为实际安装目录，并确认目标 `design-system` 尚不存在：
 
 ```bash
-cp -a src/design-system ~/.claude/skills/design-system
+ln -s "$(pwd)/src/design-system" "<skills目录>/design-system"
 ```
 
-安装后在 Claude Code 中直接触发设计类任务，技能会按工作流自动加载所需模块。
+已有安装时先确认它是软链接还是独立副本及有无自定义改动，不直接覆盖。技能不会自动修改其他安装位置。
 
-## 工作流程
+## 源码组织
 
-1. **判断作品类型** — prototype、deck、template、image、video、audio 或 design-system
-2. **读取资源索引** — `references/resource-index.md`，确定本次需要哪些模块
-3. **选择设计语言** — 从 `design-language/design-systems/` 中选择对应品牌 DESIGN.md
-4. **选择功能技能** — 按任务读取 `skill-system/skills/` 中对应技能
-5. **套用设计模板** — 从 `template-system/design-templates/` 选择可渲染模板
-6. **提升设计质量** — 按需读取 `design-language/craft/` 中的规则
-7. **产出前自检** — 结构完整、视觉统一、内容具体、效果克制、文件可运行
+```text
+src/design-system/
+├── SKILL.md
+├── scenarios/                 # 六类场景；INDEX.md → 具体设计指引
+├── references/
+│   ├── resource-index.md      # 跨场景资源查找
+│   ├── foundations/           # 共享设计、实施、评审和使用规范
+│   ├── library/               # 设计系统、craft、技能、模板、媒体提示词
+│   └── upstream/              # 原应用提示词快照与研究说明
+└── scripts/resource_catalog.py
+```
 
-详细工作流程见 [`src/design-system/SKILL.md`](src/design-system/SKILL.md)。
+## 检查与维护
 
-## 设计原则
+在仓库根目录执行：
 
-- 优先使用已有 `DESIGN.md`、技能和模板，不从零随意编视觉风格
-- 使用真实、具体的内容，避免空泛指标、占位段落、廉价渐变和通用 emoji 图标
-- 每个作品只保留一个主要视觉动作或亮点，不堆装饰
-- 产出需要能直接给用户查看、复制、运行或继续编辑
+```bash
+PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests
+```
 
-## 配置说明
+测试检查资源检索、参数与路径边界、场景注册、指引可达性、Markdown 结构和自有指引的本地链接。它们不声称每个上游示例都经过浏览器运行验证；实际设计交付仍按具体场景检查。
 
-- `.gitignore` — 通用忽略规则
-- `CLAUDE.md` — Claude Code 项目配置
-- `VERSION` — 当前版本号
-- `CHANGELOG.md` — 更新日志
-- `LICENSE` — Apache 2.0
+当前资源可对应到 Open Design `0.11.0` 的重建基线；收藏项目已更新到当次获取的 `main`，版本 `0.27.2`。本项目保留原始资产，独立重组使用方式并选择适用的上游原则，**不声称已全量同步所有上游提交**。详细证据、选取记录与参考保存位置见[上游记录](0_Doc/upstream-sync.md)。
 
-## 致谢
+## 来源与许可
 
-本项目基于开源项目 [Open Design](https://github.com/nexu-io/open-design) 改造整理。感谢原项目提供的设计系统提示词分层、DESIGN.md 规范和设计模板资源。
-
-## 许可证
-
-Apache License 2.0
+资源来源于 Open Design，按独立 Skill 的使用方式重组。项目采用 Apache License 2.0；资源中单独声明的 MIT、CC-BY 等许可证继续适用，使用具体资产时保留其许可与必要署名。

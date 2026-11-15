@@ -1,28 +1,55 @@
-# 资源索引
+# 共享资源索引
 
-本技能把 Open Design 项目的设计能力整理为一个独立 Skill。资源不是原仓库整包搬运，而是按使用目的重组为几个清晰模块。
+## 场景入口
 
-## 读取顺序
+已明确作品类型时，直接从 [SKILL.md](../SKILL.md)进入对应场景索引，再选择具体设计指引。本页只解决跨场景的资源查找，不增加必经路由层。
 
-1. 先读 `system-prompts/prompt-stack.md`，理解系统提示词如何分层。
-2. 需要做具体设计时，读 `design-language/design-workflow.md` 和对应设计系统。
-3. 需要生成网页、App、Deck、模板时，读 `skill-system/skill-protocol.md` 和 `template-system/template-protocol.md`。
-4. 需要更高质量时，按任务读取 `design-language/craft/` 中的规则。
-5. 需要图片或视频提示词时，读 `prompt-templates/prompt-template-protocol.md`，再选对应 JSON。
+| 资源职责 | 位置 | 使用规范 |
+| --- | --- | --- |
+| 品牌与视觉语言 | [design-systems](library/design-systems/) | [设计语言与 DESIGN.md](foundations/design-system.md) |
+| 通用设计质量 | [craft](library/craft/) | [按问题选择规则](foundations/design-process.md#组织内容) |
+| 专项知识与外部条目 | [skills](library/skills/) | [专项参考使用](foundations/resource-use.md) |
+| 版式与交互示例 | [templates](library/templates/) | [模板使用](foundations/template-use.md) |
+| 图片提示词 | [image-prompts](library/image-prompts/) | [媒体提示词资源](foundations/media-prompts.md) |
+| 视频提示词 | [video-prompts](library/video-prompts/) | [媒体提示词资源](foundations/media-prompts.md) |
 
-## 目录说明
+资源按职责只保留一份，由多个场景引用；不把所有素材复制到每个场景目录。
 
-- `system-prompts/`：系统提示词分层说明与原始提示词源码。
-- `design-language/`：设计语言、DESIGN.md 设计系统、craft 通用设计规则。
-- `skill-system/`：SKILL.md 协议、技能目录和技能选择方式。
-- `template-system/`：设计模板目录和模板使用规范。
-- `prompt-templates/`：图片/视频提示词模板。
-- `agent-runtime/`：Agent 适配、提示词注入、MCP 和运行方式。
+## 本地检索
 
-## 关键原则
+将 `<Skill目录>` 替换为本技能的绝对路径，可从用户项目目录执行，不需要切换目录。
 
-- `DESIGN.md` 决定品牌视觉语言。
-- `SKILL.md` 决定任务工作流。
-- `craft/*.md` 决定通用设计质量。
-- `prompt-templates/*.json` 提供图片和视频生成提示词。
-- 系统提示词的分层顺序决定规则优先级。
+```bash
+python3 "<Skill目录>/scripts/resource_catalog.py" search "后台" --kind template --limit 5
+python3 "<Skill目录>/scripts/resource_catalog.py" search "linear-app" --kind design-system --json
+python3 "<Skill目录>/scripts/resource_catalog.py" search "typography" --kind skill --limit 5
+python3 "<Skill目录>/scripts/resource_catalog.py" search "infographic" --kind image --limit 3
+python3 "<Skill目录>/scripts/resource_catalog.py" stats --json
+```
+
+支持 `design-system`、`skill`、`template`、`image`、`video` 五类。查询匹配 ID、名称、描述、标签等元数据，不是语义搜索；默认最多返回 5 项，可指定 1–50 项。结果路径相对 Skill 根，不是相对用户项目。
+
+先看 `status` 和描述，再读取一到两个相关结果。精确 ID 优先；没有结果时改用更具体的品牌 ID 或中英文关键词，不递归读取全部正文。
+
+- `bundled-reference`：本地有正文，但不保证配套脚本、外部服务或所有依赖已经可用。
+- `external-reference`：只有来源介绍或目录条目，不能代替实际工作流，不自动安装。
+
+检索只读本地资源，不下载、不上传、不执行条目，也不修改文件。统计的目录桩比例以全部有效资源为分母；需要判断功能技能的可用性时，另看 `skill` 与 `external-reference` 的计数。
+
+Python 不可用时，用文件检索定位已知 ID，或在对应类型的 `DESIGN.md`、`SKILL.md`、JSON 中搜索关键词，再读单个结果；无需为查资料安装第三方依赖。
+
+## 常用品牌入口
+
+以下 ID 与实际目录一致；它们是整理后的参考，不是品牌官方最新规范。
+
+| ID | 设计定义 |
+| --- | --- |
+| `apple` | [Apple](library/design-systems/apple/DESIGN.md) |
+| `linear-app` | [Linear](library/design-systems/linear-app/DESIGN.md) |
+| `material` | [Material](library/design-systems/material/DESIGN.md) |
+
+其他品牌通过检索选择，不用展示名推测文件夹名。
+
+## 研究资料
+
+研究原应用实现或维护本 Skill 时才读取[上游提示词来源](upstream/prompt-stack.md)与[运行适配说明](upstream/agent-runtime.md)。日常设计使用场景指引与共享基础流程，不从原应用源码推导当前环境的权限和工具。
