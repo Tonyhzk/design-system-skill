@@ -8,7 +8,7 @@
 | --- | --- | --- |
 | 品牌与视觉语言 | [design-systems](library/design-systems/) | [设计语言与 DESIGN.md](foundations/design-system.md) |
 | 通用设计质量 | [craft](library/craft/) | [按问题选择规则](foundations/design-process.md#组织内容) |
-| 专项知识与外部条目 | [skills](library/skills/) | [专项参考使用](foundations/resource-use.md) |
+| 专项知识与外部条目 | [全部子技能分类与用途](library/skills/README.md) | [专项参考使用](foundations/resource-use.md) |
 | 版式与交互示例 | [templates](library/templates/) | [模板使用](foundations/template-use.md) |
 | 图片提示词 | [image-prompts](library/image-prompts/) | [媒体提示词资源](foundations/media-prompts.md) |
 | 视频提示词 | [video-prompts](library/video-prompts/) | [媒体提示词资源](foundations/media-prompts.md) |

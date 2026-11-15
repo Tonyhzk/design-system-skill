@@ -11,12 +11,14 @@ from urllib.parse import unquote, urlsplit
 ROOT = Path(__file__).resolve().parents[1] / "src" / "design-system"
 SCENARIOS = ROOT / "scenarios"
 REFERENCES = ROOT / "references"
+SKILLS = REFERENCES / "library" / "skills"
 
 
 def documents():
     return [
         ROOT / "SKILL.md",
         REFERENCES / "resource-index.md",
+        SKILLS / "README.md",
         *sorted(SCENARIOS.rglob("*.md")),
         *sorted((REFERENCES / "foundations").glob("*.md")),
         *sorted((REFERENCES / "upstream").glob("*.md")),
@@ -86,6 +88,28 @@ class SkillStructureTests(unittest.TestCase):
                 )
             with self.subTest(scene=index.parent.name):
                 self.assertEqual(visited, expected)
+
+    def test_skill_catalog_covers_each_entry_with_a_description(self):
+        expected = {
+            path.parent.name: path.resolve()
+            for path in SKILLS.glob("*/SKILL.md")
+            if not path.parent.name.startswith((".", "_"))
+        }
+        listed = []
+        for line in (SKILLS / "README.md").read_text(encoding="utf-8").splitlines():
+            if not line.startswith("|"):
+                continue
+            cells = [cell.strip() for cell in line.strip().strip("|").split("|")]
+            entry = re.fullmatch(r"\[([^\]]+)\]\(([^)]+/SKILL\.md)\)", cells[0])
+            if entry is None:
+                continue
+            with self.subTest(skill=entry[1]):
+                self.assertEqual(len(cells), 3)
+                self.assertTrue(cells[1])
+                self.assertTrue(cells[2])
+            listed.append((entry[1], (SKILLS / entry[2]).resolve()))
+        self.assertEqual(len(listed), len(dict(listed)))
+        self.assertEqual(dict(listed), expected)
 
     def test_local_links_exist_and_stay_inside_skill(self):
         for document in documents():

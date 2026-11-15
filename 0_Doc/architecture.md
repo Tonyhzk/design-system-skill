@@ -32,7 +32,7 @@
 ## 共享资源
 
 - `references/foundations/` 保存本项目维护的通用设计过程、现有项目实施、评审与资源使用规范。
-- `references/library/` 保存实际设计系统、craft、功能技能参考、模板和媒体提示词，保持同一资源只有一份。
+- `references/library/` 保存实际设计系统、craft、功能技能参考、模板和媒体提示词，保持同一资源只有一份。内部技能的完整中文用途、分类和入口集中在 `references/library/skills/README.md`；这份总目录用于能力总览，不合并全部正文，也不替代场景路由。
 - `references/resource-index.md` 用于跨场景查找资源，不是所有任务必须先经过的目录总览。
 - `references/upstream/` 保存来源提示词与原应用运行机制，供研究和维护读取；不承担日常设计执行入口。
 - `scripts/resource_catalog.py` 只读检索资源元数据，不维护第二套场景分类，也不执行被检索条目。
